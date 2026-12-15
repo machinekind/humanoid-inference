@@ -78,7 +78,7 @@ def launch_setup(context, *args, **kwargs):
                 Parameter("latent_dir", os.path.join(robot_dir, "latents"), value_type=str),
             ],
             output="screen",
-            additional_env=thread_env,
+            additional_env={**thread_env, "RMW_IMPLEMENTATION": "rmw_zenoh_cpp"},
             prefix=prefix,
             # prefix=["xterm -e gdb -ex run --args"],
         ),
